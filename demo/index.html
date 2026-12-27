@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة تعليمية — ديمو تجريبي | رن</title>
+<meta name="description" content="نموذج تجريبي لمنصة تعليمية: محاضرات، ملفات PDF، ولوحة متابعة للطالب. من رن.">
+<style>
+:root{
+  --ink:#4d3533;
+  --ink-2:rgba(77,53,51,.7);
+  --ink-3:rgba(77,53,51,.5);
+  --ink-4:rgba(77,53,51,.18);
+  --bg:#fdfcfb;
+  --card:#ffffff;
+  --muted:#f6f2ef;
+  --line:rgba(77,53,51,.1);
+  --terracotta:#c95f5b;
+  --ochre:#d8b76a;
+  --olive:#a8af6d;
+  --seafoam:#7f9c7d;
+  --teal:#73a89a;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(77,53,51,.05), 0 8px 24px rgba(77,53,51,.06);
+  --font:"Segoe UI","Noto Kufi Arabic","Tahoma",-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:20px 18px 56px}
+
+/* ---------- header ---------- */
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:6px 0 18px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:var(--ink);color:#fdfcfb;
+  display:grid;place-items:center;
+  font-weight:700;font-size:17px;letter-spacing:-.5px;
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-name{font-weight:600;font-size:15px}
+.brand-sub{font-size:12.5px;color:var(--ink-3)}
+.demo-tag{
+  font-size:12px;font-weight:600;color:#8a4a2f;
+  background:rgba(216,183,106,.22);
+  border:1px solid rgba(216,183,106,.55);
+  padding:3px 9px;border-radius:999px;white-space:nowrap;
+}
+.who{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--ink-2);
+  background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:5px 10px 5px 6px;
+}
+.avatar{
+  width:26px;height:26px;border-radius:50%;
+  background:rgba(201,95,91,.14);color:var(--terracotta);
+  display:grid;place-items:center;font-weight:700;font-size:12px;
+}
+
+/* ---------- course head ---------- */
+.hero{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);
+}
+.kicker{font-size:12.5px;color:var(--ink-3);letter-spacing:.02em}
+.course{font-size:22px;font-weight:700;margin:4px 0 2px;letter-spacing:-.2px}
+.teacher{font-size:14px;color:var(--ink-2)}
+.meter{margin-top:14px}
+.meter-top{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-bottom:6px}
+.bar{height:8px;border-radius:999px;background:rgba(77,53,51,.1);overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:999px;background:var(--teal);transition:width .35s ease}
+
+/* ---------- tabs ---------- */
+.tabs{
+  display:flex;gap:6px;margin:16px 0 14px;
+  background:var(--muted);border:1px solid var(--line);
+  padding:5px;border-radius:12px;
+}
+.tab{
+  flex:1;appearance:none;border:0;background:transparent;cursor:pointer;
+  font:inherit;font-size:14px;font-weight:600;color:var(--ink-2);
+  padding:9px 6px;border-radius:9px;
+}
+.tab[aria-selected="true"]{
+  background:var(--card);color:var(--ink);
+  box-shadow:0 1px 2px rgba(77,53,51,.08);
+}
+
+/* ---------- lists ---------- */
+.view[hidden]{display:none}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);
+}
+.row-main{flex:1;min-width:0}
+.row-title{font-weight:600;font-size:15.5px;margin:0}
+.row-sub{font-size:13px;color:var(--ink-3);margin-top:2px}
+.pill{
+  font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;
+}
+.pill.done{color:#3f6f62;background:rgba(115,168,154,.16)}
+.pill.next{color:#8a4a2f;background:rgba(201,95,91,.13)}
+.pill.lock{color:var(--ink-3);background:rgba(77,53,51,.06)}
+.icon{
+  width:40px;height:40px;border-radius:11px;flex:0 0 auto;
+  display:grid;place-items:center;font-size:17px;
+  background:var(--muted);color:var(--ink-2);
+}
+.icon.play{background:rgba(201,95,91,.12);color:var(--terracotta)}
+.icon.file{background:rgba(216,183,106,.2);color:#8a6a1f}
+
+.btn{
+  appearance:none;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  border-radius:10px;padding:9px 14px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);white-space:nowrap;
+}
+.btn:hover{background:var(--muted)}
+.btn.primary{background:var(--ink);color:#fdfcfb;border-color:var(--ink)}
+.btn.primary:hover{background:#3d2927}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ---------- dashboard ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow);
+}
+.stat-num{font-size:24px;font-weight:700;letter-spacing:-.5px;line-height:1.2}
+.stat-lab{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);margin-top:10px;
+}
+.block-h{font-size:14px;font-weight:700;margin:0 0 10px}
+.score{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.score:last-child{border-bottom:0}
+.score-name{font-size:14px}
+.score-val{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.score-val.good{color:#3f6f62}
+
+/* ---------- footer ---------- */
+.foot{
+  margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--ink-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.foot a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--ink-4)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;
+  background:var(--ink);color:#fdfcfb;font-size:13.5px;
+  padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(77,53,51,.28);
+  opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;
+}
+.toast.on{opacity:1;transform:translateY(0)}
+
+@media (max-width:640px){
+  .wrap{padding:14px 12px 44px}
+  .course{font-size:19px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:last-child{grid-column:1 / -1}
+  .row{flex-wrap:wrap;gap:10px}
+  .row .btn{width:100%}
+  .brand-sub{display:none}
+  .who{padding:4px 8px 4px 4px}
+  .who span{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark">ر</div>
+      <div class="brand-txt">
+        <span class="brand-name">منصة تعليمية</span>
+        <span class="brand-sub">نموذج من رن</span>
+      </div>
+      <span class="demo-tag">ديمو تجريبي</span>
+    </div>
+    <div class="who">
+      <span>طالب تجريبي</span>
+      <span class="avatar">ط</span>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">الصف الثالث الثانوي</div>
+    <h1 class="course">الكيمياء</h1>
+    <div class="teacher">أ. محمد سامي، ١٢ محاضرة</div>
+    <div class="meter">
+      <div class="meter-top">
+        <span id="meterLabel">خلصت ٢ من ١٢ محاضرة</span>
+        <span id="meterPct">١٧٪</span>
+      </div>
+      <div class="bar"><i id="meterBar" style="width:17%"></i></div>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="أقسام المنصة">
+    <button class="tab" role="tab" id="tab-lectures" aria-controls="v-lectures" aria-selected="true" data-view="lectures">المحاضرات</button>
+    <button class="tab" role="tab" id="tab-files" aria-controls="v-files" aria-selected="false" data-view="files">الملفات</button>
+    <button class="tab" role="tab" id="tab-dash" aria-controls="v-dash" aria-selected="false" data-view="dash">لوحتي</button>
+  </div>
+
+  <!-- المحاضرات -->
+  <section class="view" id="v-lectures" role="tabpanel" aria-labelledby="tab-lectures">
+    <div class="list" id="lecture-list">
+      <article class="row">
+        <div class="icon play">▶</div>
+        <div class="row-main">
+          <h2 class="row-title">الاتزان الكيميائي</h2>
+          <div class="row-sub">الوحدة الأولى، ٤٢ دقيقة</div>
+        </div>
+        <span class="pill done" data-status>مكتمل</span>
+        <button class="btn" data-lecture="1" disabled>تم</button>
+      </article>
+      <article class="row">
+        <div class="icon play">▶</div>
+        <div class="row-main">
+          <h2 class="row-title">سرعة التفاعل الكيميائي</h2>
+          <div class="row-sub">الوحدة الأولى، ٣٨ دقيقة</div>
+        </div>
+        <span class="pill done" data-status>مكتمل</span>
+        <button class="btn" data-lecture="2" disabled>تم</button>
+      </article>
+      <article class="row">
+        <div class="icon play">▶</div>
+        <div class="row-main">
+          <h2 class="row-title">التحليل الكهربي</h2>
+          <div class="row-sub">الوحدة الثانية، ٣١ دقيقة</div>
+        </div>
+        <span class="pill next" data-status>التالي</span>
+        <button class="btn primary" data-lecture="3">كمّل المحاضرة</button>
+      </article>
+      <article class="row">
+        <div class="icon">🔒</div>
+        <div class="row-main">
+          <h2 class="row-title">قوانين الغازات</h2>
+          <div class="row-sub">الوحدة الثانية، ٢٦ دقيقة</div>
+        </div>
+        <span class="pill lock" data-status>مقفل</span>
+        <button class="btn" data-lecture="4" disabled>مقفل</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- الملفات -->
+  <section class="view" id="v-files" role="tabpanel" aria-labelledby="tab-files" hidden>
+    <div class="list">
+      <article class="row">
+        <div class="icon file">PDF</div>
+        <div class="row-main">
+          <h2 class="row-title">مذكرة الاتزان الكيميائي</h2>
+          <div class="row-sub">PDF، ٢.٤ ميجا، الوحدة الأولى</div>
+        </div>
+        <button class="btn" data-file="مذكرة الاتزان الكيميائي">تحميل</button>
+      </article>
+      <article class="row">
+        <div class="icon file">PDF</div>
+        <div class="row-main">
+          <h2 class="row-title">أسئلة الوحدة الأولى</h2>
+          <div class="row-sub">PDF، ١.١ ميجا، ٤٠ سؤال</div>
+        </div>
+        <button class="btn" data-file="أسئلة الوحدة الأولى">تحميل</button>
+      </article>
+      <article class="row">
+        <div class="icon file">PDF</div>
+        <div class="row-main">
+          <h2 class="row-title">ملخص القوانين</h2>
+          <div class="row-sub">PDF، ٠.٦ ميجا، ورقتين</div>
+        </div>
+        <button class="btn" data-file="ملخص القوانين">تحميل</button>
+      </article>
+      <article class="row">
+        <div class="icon file">PDF</div>
+        <div class="row-main">
+          <h2 class="row-title">جدول الامتحانات</h2>
+          <div class="row-sub">PDF، ٠.٣ ميجا، الفصل الأول</div>
+        </div>
+        <button class="btn" data-file="جدول الامتحانات">تحميل</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- لوحتي -->
+  <section class="view" id="v-dash" role="tabpanel" aria-labelledby="tab-dash" hidden>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num" id="dashDone">٢/١٢</div>
+        <div class="stat-lab">محاضرات خلصتها</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">٩٢٪</div>
+        <div class="stat-lab">نسبة الحضور</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">٨٤٪</div>
+        <div class="stat-lab">متوسط الاختبارات</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="block-h">آخر الاختبارات</h2>
+      <div class="score">
+        <span class="score-name">اختبار الاتزان الكيميائي</span>
+        <span class="score-val good">١٨ من ٢٠</span>
+      </div>
+      <div class="score">
+        <span class="score-name">اختبار سرعة التفاعل</span>
+        <span class="score-val good">١٦ من ٢٠</span>
+      </div>
+      <div class="score">
+        <span class="score-name">اختبار الوحدة الأولى</span>
+        <span class="score-val">١٥ من ٢٠</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="block-h">الجاي</h2>
+      <div class="score">
+        <span class="score-name">التحليل الكهربي</span>
+        <span class="score-val">الأحد ٨:٠٠ م</span>
+      </div>
+      <div class="score">
+        <span class="score-name">مراجعة الوحدة الأولى</span>
+        <span class="score-val">الثلاثاء ٧:٣٠ م</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>كل الأسماء والأرقام والدرجات هنا تجريبية، والشغل ده نموذج من رن.</span>
+    <a href="https://wa.me/201068562348" target="_blank" rel="noopener noreferrer">اطلب منصتك على واتساب</a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){ return String(n).replace(/\d/g, function(d){ return AR_DIGITS[+d]; }); }
+
+  var TOTAL = 12;
+  var done = 2;
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var views = {
+    lectures: document.getElementById('v-lectures'),
+    files: document.getElementById('v-files'),
+    dash: document.getElementById('v-dash')
+  };
+
+  function show(name){
+    if(!views[name]) name = 'lectures';
+    tabs.forEach(function(t){
+      var on = t.dataset.view === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(views).forEach(function(k){ views[k].hidden = (k !== name); });
+    if(location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ show(t.dataset.view); });
+  });
+
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function say(msg){
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 2600);
+  }
+
+  function paint(){
+    var pct = Math.round(done / TOTAL * 100);
+    document.getElementById('meterBar').style.width = pct + '%';
+    document.getElementById('meterPct').textContent = ar(pct) + '٪';
+    document.getElementById('meterLabel').textContent = 'خلصت ' + ar(done) + ' من ' + ar(TOTAL) + ' محاضرة';
+    document.getElementById('dashDone').textContent = ar(done) + '/' + ar(TOTAL);
+  }
+
+  document.querySelectorAll('[data-lecture]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.disabled) return;
+      var row = btn.closest('.row');
+      var pill = row.querySelector('[data-status]');
+      pill.className = 'pill done';
+      pill.textContent = 'مكتمل';
+      btn.textContent = 'تم';
+      btn.disabled = true;
+      btn.className = 'btn';
+      var next = row.nextElementSibling;
+      if(next){
+        var nextPill = next.querySelector('[data-status]');
+        if(nextPill && nextPill.textContent === 'التالي'){
+          var nb = next.querySelector('[data-lecture]');
+          if(nb && !nb.disabled){ nb.className = 'btn primary'; }
+        }
+      }
+      done = Math.min(TOTAL, done + 1);
+      paint();
+      say('اتسجلت كمحاضرة مكتملة');
+    });
+  });
+
+  document.querySelectorAll('[data-file]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      say('تحميل "' + btn.dataset.file + '" — الملفات مش موجودة في النسخة التجريبية');
+    });
+  });
+
+  window.addEventListener('hashchange', function(){ show(location.hash.slice(1)); window.scrollTo(0, 0); });
+  show(location.hash.slice(1) || 'lectures');
+  window.scrollTo(0, 0);
+  paint();
+})();
+</script>
+</body>
+</html>
