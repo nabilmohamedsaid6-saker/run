@@ -668,6 +668,16 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
   .sheet{border-radius:20px 20px 0 0}
   .shopwrap{padding:0 12px}
 }
+/* wide cashier: keep the totals and the close button on screen */
+@media (min-width:1025px){
+  .incoming{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:10px;scrollbar-width:none}
+  .incoming::-webkit-scrollbar{display:none}
+  .incoming .lb{flex:0 0 auto;margin-bottom:0}
+  .cart{max-height:calc(100vh - 160px)}
+  .cartfoot{flex:0 0 auto}
+  .cartbody{max-height:none}
+}
+
 /* wide shop */
 @media (min-width:860px){
   .shopwrap{max-width:1080px}
