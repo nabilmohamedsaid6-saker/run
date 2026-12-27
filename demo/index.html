@@ -101,6 +101,7 @@ a{color:inherit}
 
 /* ---------- lists ---------- */
 .view[hidden]{display:none}
+[hidden]{display:none!important}
 .list{display:flex;flex-direction:column;gap:10px}
 .row{
   display:flex;align-items:center;gap:14px;
@@ -180,6 +181,55 @@ a{color:inherit}
   .who{padding:4px 8px 4px 4px}
   .who span{font-size:12px}
 }
+
+  /* additions: role switch, quiz, teacher view */
+  .roles{display:flex;background:var(--muted);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+  .role{appearance:none;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;
+    color:var(--ink-2);padding:6px 12px;border-radius:8px;cursor:pointer}
+  .role[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(77,53,51,.08)}
+  .quizq{font-size:16px;font-weight:600;line-height:1.85;margin:0 0 12px}
+  .opts{display:grid;gap:8px}
+  .opt{text-align:right;font:inherit;font-size:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+  .opt .k{flex:0 0 22px;height:22px;border-radius:7px;background:var(--muted);display:grid;place-items:center;
+    font-size:12px;font-weight:700;color:var(--ink-2)}
+  .opt.correct{background:rgba(115,168,154,.14);border-color:rgba(115,168,154,.45)}
+  .opt.correct .k{background:var(--seafoam);color:#fff}
+  .opt.wrong{background:rgba(201,95,91,.12);border-color:rgba(201,95,91,.4)}
+  .opt.wrong .k{background:var(--terracotta);color:#fff}
+  .opt[disabled]{cursor:default;color:var(--ink)}
+  .explain{background:var(--muted);border:1px dashed var(--ink-4);border-radius:12px;padding:12px 14px;
+    font-size:13.5px;line-height:1.85;margin-top:12px;color:var(--ink-2)}
+  .explain b{color:var(--ink)}
+  .qtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-3);margin-bottom:8px}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);background:var(--muted);border-radius:9px;padding:4px 10px}
+  .timer.low{color:var(--terracotta);background:rgba(201,95,91,.12)}
+  .qbar{height:6px;background:var(--muted);border-radius:999px;overflow:hidden;margin-bottom:14px}
+  .qbar i{display:block;height:100%;background:var(--teal);width:0}
+  .result{font-size:34px;font-weight:700;letter-spacing:-1px;margin:2px 0}
+  .errli{background:rgba(216,183,106,.18);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.75;margin-top:8px}
+  .stu{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .stu:last-child{border-bottom:0}
+  .stu-num{width:34px;height:34px;border-radius:10px;background:var(--muted);display:grid;place-items:center;
+    font-size:13px;font-weight:700;color:var(--ink-2);flex:0 0 auto}
+  .stu-main{flex:1;min-width:0}
+  .stu-name{font-size:14px;font-weight:600}
+  .stu-sub{font-size:12px;color:var(--ink-3);margin-top:1px}
+  .pbar{height:6px;background:var(--muted);border-radius:999px;overflow:hidden;margin-top:6px}
+  .pbar i{display:block;height:100%;background:var(--teal)}
+  .pbar.low i{background:var(--ochre)}
+  .unitrow{display:flex;align-items:center;gap:10px;padding:8px 0}
+  .unitrow .un{font-size:13px;flex:0 0 auto}
+  .unitrow .ub{flex:1;height:8px;background:var(--muted);border-radius:999px;overflow:hidden}
+  .unitrow .ub i{display:block;height:100%;background:var(--seafoam)}
+  .unitrow .uv{font-size:13px;font-weight:700;color:var(--ink-2);min-width:38px;text-align:left}
+  @media (max-width:430px){
+    .brand-name{font-size:14px;white-space:nowrap}
+    .demo-tag{font-size:11px;padding:3px 7px}
+    .tab{font-size:12.5px;padding:9px 2px}
+    .role{font-size:12px;padding:6px 9px}
+    .unitrow .un{font-size:12px}
+  }
 </style>
 </head>
 <body>
@@ -194,16 +244,16 @@ a{color:inherit}
       </div>
       <span class="demo-tag">ديمو تجريبي</span>
     </div>
-    <div class="who">
-      <span>طالب تجريبي</span>
-      <span class="avatar">ط</span>
+    <div class="roles" role="group" aria-label="الدور">
+      <button class="role" type="button" data-role="student" aria-pressed="true">طالب</button>
+      <button class="role" type="button" data-role="teacher" aria-pressed="false">المدرس</button>
     </div>
   </div>
 
   <section class="hero">
     <div class="kicker">الصف الثالث الثانوي</div>
     <h1 class="course">الكيمياء</h1>
-    <div class="teacher">أ. محمد سامي، ١٢ محاضرة</div>
+    <div class="teacher">منهج كامل، ١٢ محاضرة</div>
     <div class="meter">
       <div class="meter-top">
         <span id="meterLabel">خلصت ٢ من ١٢ محاضرة</span>
@@ -217,6 +267,7 @@ a{color:inherit}
     <button class="tab" role="tab" id="tab-lectures" aria-controls="v-lectures" aria-selected="true" data-view="lectures">المحاضرات</button>
     <button class="tab" role="tab" id="tab-files" aria-controls="v-files" aria-selected="false" data-view="files">الملفات</button>
     <button class="tab" role="tab" id="tab-dash" aria-controls="v-dash" aria-selected="false" data-view="dash">لوحتي</button>
+    <button class="tab" role="tab" id="tab-quiz" aria-controls="v-quiz" aria-selected="false" data-view="quiz">الاختبار</button>
   </div>
 
   <!-- المحاضرات -->
@@ -345,6 +396,135 @@ a{color:inherit}
     </div>
   </section>
 
+
+  <!-- الاختبار -->
+  <section class="view" id="v-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+    <div class="block" id="quizIntro">
+      <h2 class="block-h">اختبار قصير: الاتزان الكيميائي</h2>
+      <p class="row-sub" style="margin:0 0 12px">٤ أسئلة، ٩٠ ثانية. التصحيح والشرح بيظهروا بعد كل سؤال، والنتيجة بتتحفظ في لوحة المتابعة.</p>
+      <button class="btn primary" type="button" id="quizStart">ابدأ الاختبار</button>
+    </div>
+
+    <div class="block" id="quizBox" hidden>
+      <div class="qtop"><span id="qCount">سؤال ١ من ٤</span><span class="timer" id="qTimer">٠١:٣٠</span></div>
+      <div class="qbar"><i id="qBar"></i></div>
+      <p class="quizq" id="qText"></p>
+      <div class="opts" id="qOpts"></div>
+      <div class="explain" id="qExplain" hidden></div>
+      <button class="btn primary" type="button" id="qNext" style="margin-top:12px" hidden>السؤال اللي بعده</button>
+    </div>
+
+    <div class="block" id="quizResult" hidden>
+      <div class="row-sub">نتيجتك</div>
+      <div class="result"><span id="qScore">٠</span> / ٤</div>
+      <p class="row-sub" id="qMsg" style="margin:6px 0 4px"></p>
+      <div id="qErrs"></div>
+      <button class="btn" type="button" id="qAgain" style="margin-top:12px">جرّب تاني</button>
+    </div>
+  </section>
+
+  <!-- الفصل -->
+  <section class="view" id="v-teacher" role="tabpanel" aria-label="الفصل" hidden>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">٩</div><div class="stat-lab">طلاب في الفصل</div></div>
+      <div class="stat"><div class="stat-num">٦٨٪</div><div class="stat-lab">متوسط الإنجاز</div></div>
+      <div class="stat"><div class="stat-num">٣</div><div class="stat-lab">محتاجين متابعة</div></div>
+    </div>
+
+    <div class="block">
+      <h2 class="block-h">الطلاب</h2>
+      <div class="stu">
+        <div class="stu-num">١</div>
+        <div class="stu-main">
+          <div class="stu-name">طالب ١</div>
+          <div class="stu-sub">١٢ من ١٢ محاضرة</div>
+          <div class="pbar"><i style="width:100%"></i></div>
+        </div>
+        <span class="pill done">متقدم</span>
+      </div>
+      <div class="stu">
+        <div class="stu-num">٢</div>
+        <div class="stu-main">
+          <div class="stu-name">طالب ٢</div>
+          <div class="stu-sub">١١ من ١٢ محاضرة</div>
+          <div class="pbar"><i style="width:92%"></i></div>
+        </div>
+        <span class="pill done">متقدم</span>
+      </div>
+      <div class="stu">
+        <div class="stu-num">٣</div>
+        <div class="stu-main">
+          <div class="stu-name">طالب ٣</div>
+          <div class="stu-sub">١٠ من ١٢ محاضرة</div>
+          <div class="pbar"><i style="width:83%"></i></div>
+        </div>
+        <span class="pill done">متقدم</span>
+      </div>
+      <div class="stu">
+        <div class="stu-num">٤</div>
+        <div class="stu-main">
+          <div class="stu-name">طالب ٤</div>
+          <div class="stu-sub">٨ من ١٢ محاضرة</div>
+          <div class="pbar"><i style="width:67%"></i></div>
+        </div>
+        <span class="pill next">متوسط</span>
+      </div>
+      <div class="stu">
+        <div class="stu-num">٥</div>
+        <div class="stu-main">
+          <div class="stu-name">طالب ٥</div>
+          <div class="stu-sub">٧ من ١٢ محاضرة</div>
+          <div class="pbar"><i style="width:58%"></i></div>
+        </div>
+        <span class="pill next">متوسط</span>
+      </div>
+      <div class="stu">
+        <div class="stu-num">٦</div>
+        <div class="stu-main">
+          <div class="stu-name">طالب ٦</div>
+          <div class="stu-sub">٦ من ١٢ محاضرة</div>
+          <div class="pbar"><i style="width:50%"></i></div>
+        </div>
+        <span class="pill next">متوسط</span>
+      </div>
+      <div class="stu">
+        <div class="stu-num">٧</div>
+        <div class="stu-main">
+          <div class="stu-name">طالب ٧</div>
+          <div class="stu-sub">٤ من ١٢ محاضرة</div>
+          <div class="pbar low"><i style="width:33%"></i></div>
+        </div>
+        <span class="pill lock">محتاج متابعة</span>
+      </div>
+      <div class="stu">
+        <div class="stu-num">٨</div>
+        <div class="stu-main">
+          <div class="stu-name">طالب ٨</div>
+          <div class="stu-sub">٣ من ١٢ محاضرة</div>
+          <div class="pbar low"><i style="width:25%"></i></div>
+        </div>
+        <span class="pill lock">محتاج متابعة</span>
+      </div>
+      <div class="stu">
+        <div class="stu-num">٩</div>
+        <div class="stu-main">
+          <div class="stu-name">طالب ٩</div>
+          <div class="stu-sub">٢ من ١٢ محاضرة</div>
+          <div class="pbar low"><i style="width:17%"></i></div>
+        </div>
+        <span class="pill lock">محتاج متابعة</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="block-h">المستوى لكل وحدة</h2>
+      <div class="unitrow"><span class="un">الوحدة الأولى: الاتزان</span><span class="ub"><i style="width:74%"></i></span><span class="uv">٧٤٪</span></div>
+      <div class="unitrow"><span class="un">الثانية: سرعة التفاعل</span><span class="ub"><i style="width:61%"></i></span><span class="uv">٦١٪</span></div>
+      <div class="unitrow"><span class="un">الثالثة: التحليل الكهربي</span><span class="ub"><i style="width:38%"></i></span><span class="uv">٣٨٪</span></div>
+      <p class="row-sub" style="margin:10px 0 0">أسماء ودرجات تجريبية للعرض.</p>
+    </div>
+  </section>
+
   <div class="foot">
     <span>كل الأسماء والأرقام والدرجات هنا تجريبية، والشغل ده نموذج من رن.</span>
     <a href="https://wa.me/201068562348" target="_blank" rel="noopener noreferrer">اطلب منصتك على واتساب</a>
@@ -365,11 +545,15 @@ a{color:inherit}
   var views = {
     lectures: document.getElementById('v-lectures'),
     files: document.getElementById('v-files'),
-    dash: document.getElementById('v-dash')
+    dash: document.getElementById('v-dash'),
+    quiz: document.getElementById('v-quiz'),
+    teacher: document.getElementById('v-teacher')
   };
 
+  var currentTab = 'lectures';
   function show(name){
     if(!views[name]) name = 'lectures';
+    currentTab = name;
     tabs.forEach(function(t){
       var on = t.dataset.view === name;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -427,6 +611,153 @@ a{color:inherit}
     btn.addEventListener('click', function(){
       say('تحميل "' + btn.dataset.file + '" — الملفات مش موجودة في النسخة التجريبية');
     });
+  });
+
+
+  /* ---------- role switch: طالب / المدرس ---------- */
+  var role = 'student';
+  var tabsEl = document.querySelector('.tabs');
+  var teacherLine = document.querySelector('.teacher');
+  var meterLabel = document.getElementById('meterLabel');
+  var meterPct = document.getElementById('meterPct');
+  var meterBar = document.getElementById('meterBar');
+
+  function setRole(r){
+    role = r;
+    document.querySelectorAll('.role').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.role === r));
+    });
+    var teacher = (r === 'teacher');
+    tabsEl.hidden = teacher;
+    if(teacher){
+      Object.keys(views).forEach(function(k){ views[k].hidden = true; });
+      views.teacher.hidden = false;
+      teacherLine.textContent = '٩ طلاب، ١٢ محاضرة';
+      meterLabel.textContent = 'متوسط إنجاز الفصل ٦٨٪';
+      meterPct.textContent = '٦٨٪';
+      meterBar.style.width = '68%';
+    } else {
+      views.teacher.hidden = true;
+      teacherLine.textContent = 'منهج كامل، ١٢ محاضرة';
+      paint();
+      show(currentTab === 'teacher' ? 'lectures' : currentTab);
+    }
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.role').forEach(function(b){
+    b.addEventListener('click', function(){ setRole(b.dataset.role); });
+  });
+
+  /* ---------- quiz ---------- */
+  var QS = [
+    { q:'عند إضافة عامل حفاز لتفاعل في حالة اتزان، إيه اللي بيحصل لموضع الاتزان؟',
+      o:['يزيح الاتزان ناحية النواتج','يزيح الاتزان ناحية المتفاعلات','مايتغيرش','التفاعل بيقف'],
+      a:2,
+      e:'العامل الحفاز بيقرّب النظام من الاتزان أسرع، لكنه بيزوّد سرعة الاتجاهين بنفس النسبة، فموضع الاتزان وثابت الاتزان Kc بيفضلوا زي ما هما.' },
+    { q:'في التفاعل N₂ + 3H₂ ⇌ 2NH₃، زيادة الضغط بتعمل إيه؟',
+      o:['تزيح الاتزان ناحية الأمونيا','تزيح الاتزان ناحية المتفاعلات','مفيش تأثير','بتغيّر نوع التفاعل'],
+      a:0,
+      e:'زيادة الضغط بتزيح الاتزان ناحية الجانب اللي فيه عدد مولات غاز أقل: ٤ مولات مقابل ٢، فالحركة ناحية الأمونيا.' },
+    { q:'تفاعل طارد للحرارة في حالة اتزان. رفع درجة الحرارة بيعمل إيه؟',
+      o:['يزيح الاتزان ناحية النواتج','يزيح الاتزان ناحية المتفاعلات','مايأثرش','بيزوّد ثابت الاتزان'],
+      a:1,
+      e:'في التفاعل الطارد للحرارة، الحرارة بتتطلق مع تكوين النواتج، فرفعها بيزيح الاتزان ناحية المتفاعلات وثابت الاتزان بيقل.' },
+    { q:'لو قيمة ثابت الاتزان Kc أكبر بكتير من ١، ده معناه إن…',
+      o:['المتفاعلات هي الغالبة عند الاتزان','النواتج هي الغالبة عند الاتزان','التفاعل مش بيوصل لاتزان','مفيش علاقة بالتركيزات'],
+      a:1,
+      e:'Kc = تركيزات النواتج ÷ تركيزات المتفاعلات، فقيمة كبيرة معناها إن النواتج هي الغالبة عند الاتزان.' }
+  ];
+  var LETTERS = ['أ','ب','ج','د'];
+  var qi = 0, qScore = 0, qWrong = [], qTimer = null, qLeft = 90, qLocked = false;
+
+  var qIntro = document.getElementById('quizIntro');
+  var qBox = document.getElementById('quizBox');
+  var qResult = document.getElementById('quizResult');
+  var qOpts = document.getElementById('qOpts');
+  var qExplain = document.getElementById('qExplain');
+  var qNext = document.getElementById('qNext');
+
+  function paintTimer(){
+    var t = document.getElementById('qTimer');
+    var m = Math.floor(qLeft / 60), sec = qLeft % 60;
+    t.textContent = ar(m) + ':' + (sec < 10 ? '٠' : '') + ar(sec);
+    t.className = 'timer' + (qLeft <= 15 ? ' low' : '');
+  }
+
+  function startQuiz(){
+    qi = 0; qScore = 0; qWrong = []; qLocked = false; qLeft = 90;
+    qIntro.hidden = true; qResult.hidden = true; qBox.hidden = false;
+    renderQ();
+    clearInterval(qTimer);
+    paintTimer();
+    qTimer = setInterval(function(){
+      qLeft--; paintTimer();
+      if(qLeft <= 0){ clearInterval(qTimer); endQuiz(true); }
+    }, 1000);
+  }
+
+  function renderQ(){
+    var q = QS[qi];
+    qLocked = false;
+    document.getElementById('qCount').textContent = 'سؤال ' + ar(qi + 1) + ' من ' + ar(QS.length);
+    document.getElementById('qBar').style.width = (qi / QS.length * 100) + '%';
+    document.getElementById('qText').textContent = q.q;
+    qExplain.hidden = true; qNext.hidden = true;
+    qOpts.innerHTML = '';
+    q.o.forEach(function(txt, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt';
+      b.innerHTML = '<span class="k">' + LETTERS[i] + '</span><span>' + txt + '</span>';
+      b.addEventListener('click', function(){ answer(i, b); });
+      qOpts.appendChild(b);
+    });
+  }
+
+  function answer(i, btn){
+    if(qLocked) return;
+    qLocked = true;
+    var q = QS[qi];
+    var opts = Array.prototype.slice.call(qOpts.children);
+    opts.forEach(function(o){ o.disabled = true; });
+    var ok = (i === q.a);
+    btn.classList.add(ok ? 'correct' : 'wrong');
+    if(!ok){ opts[q.a].classList.add('correct'); qWrong.push({q:q.q, right:q.o[q.a]}); }
+    else { qScore++; }
+    document.getElementById('qBar').style.width = ((qi + 1) / QS.length * 100) + '%';
+    qExplain.innerHTML = '<b>' + (ok ? 'صح ✔' : 'الإجابة الصح: ' + q.o[q.a]) + '</b><br>' + q.e;
+    qExplain.hidden = false;
+    qNext.hidden = false;
+    qNext.textContent = (qi === QS.length - 1) ? 'شوف النتيجة' : 'السؤال اللي بعده';
+  }
+
+  qNext.addEventListener('click', function(){
+    if(qi === QS.length - 1){ endQuiz(false); return; }
+    qi++; renderQ();
+  });
+
+  function endQuiz(timeout){
+    clearInterval(qTimer);
+    qBox.hidden = true; qResult.hidden = false;
+    document.getElementById('qScore').textContent = ar(qScore);
+    document.getElementById('qMsg').textContent =
+      (timeout ? 'الوقت خلص. ' : '') +
+      (qScore === QS.length ? 'كل الإجابات صح. الوحدة دي تمام.' :
+       qScore >= 2 ? 'كويس، والأخطاء اتسجلت في لوحة المتابعة.' :
+       'محتاج تراجع الوحدة تاني، والأخطاء محفوظة للمدرس.');
+    var box = document.getElementById('qErrs');
+    box.innerHTML = '';
+    qWrong.forEach(function(w){
+      var d = document.createElement('div');
+      d.className = 'errli';
+      d.innerHTML = '<b>السؤال:</b> ' + w.q + '<br><b>الصح:</b> ' + w.right;
+      box.appendChild(d);
+    });
+    say('النتيجة اتسجلت');
+  }
+
+  document.getElementById('quizStart').addEventListener('click', startQuiz);
+  document.getElementById('qAgain').addEventListener('click', function(){
+    qResult.hidden = true; qIntro.hidden = false;
   });
 
   window.addEventListener('hashchange', function(){ show(location.hash.slice(1)); window.scrollTo(0, 0); });
