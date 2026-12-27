@@ -215,6 +215,7 @@ a{color:inherit}
   .stu-main{flex:1;min-width:0}
   .stu-name{font-size:14px;font-weight:600}
   .stu-sub{font-size:12px;color:var(--ink-3);margin-top:1px}
+.stu-quiz{font-size:12px;color:var(--ink-3);margin-top:3px}
   .pbar{height:6px;background:var(--muted);border-radius:999px;overflow:hidden;margin-top:6px}
   .pbar i{display:block;height:100%;background:var(--teal)}
   .pbar.low i{background:var(--ochre)}
@@ -362,13 +363,14 @@ a{color:inherit}
         <div class="stat-lab">نسبة الحضور</div>
       </div>
       <div class="stat">
-        <div class="stat-num">٨٤٪</div>
+        <div class="stat-num" id="dashAvg">٨٢٪</div>
         <div class="stat-lab">متوسط الاختبارات</div>
       </div>
     </div>
 
     <div class="block">
       <h2 class="block-h">آخر الاختبارات</h2>
+      <div id="examList">
       <div class="score">
         <span class="score-name">اختبار الاتزان الكيميائي</span>
         <span class="score-val good">١٨ من ٢٠</span>
@@ -380,6 +382,7 @@ a{color:inherit}
       <div class="score">
         <span class="score-name">اختبار الوحدة الأولى</span>
         <span class="score-val">١٥ من ٢٠</span>
+      </div>
       </div>
     </div>
 
@@ -427,90 +430,91 @@ a{color:inherit}
   <section class="view" id="v-teacher" role="tabpanel" aria-label="الفصل" hidden>
     <div class="stats">
       <div class="stat"><div class="stat-num">٩</div><div class="stat-lab">طلاب في الفصل</div></div>
-      <div class="stat"><div class="stat-num">٦٨٪</div><div class="stat-lab">متوسط الإنجاز</div></div>
-      <div class="stat"><div class="stat-num">٣</div><div class="stat-lab">محتاجين متابعة</div></div>
+      <div class="stat"><div class="stat-num" id="tAvg">٦٣٪</div><div class="stat-lab">متوسط الإنجاز</div></div>
+      <div class="stat"><div class="stat-num" id="tNeed">٣</div><div class="stat-lab">محتاجين متابعة</div></div>
     </div>
 
     <div class="block">
       <h2 class="block-h">الطلاب</h2>
-      <div class="stu">
+      <div class="stu" data-pct="17">
         <div class="stu-num">١</div>
         <div class="stu-main">
           <div class="stu-name">طالب ١</div>
+          <div class="stu-sub">٢ من ١٢ محاضرة</div>
+          <div class="pbar low"><i style="width:17%"></i></div>
+          <div class="stu-quiz" id="stuQuiz1" hidden></div>
+        </div>
+        <span class="pill lock">محتاج متابعة</span>
+      </div>
+      <div class="stu" data-pct="100">
+        <div class="stu-num">٢</div>
+        <div class="stu-main">
+          <div class="stu-name">طالب ٢</div>
           <div class="stu-sub">١٢ من ١٢ محاضرة</div>
           <div class="pbar"><i style="width:100%"></i></div>
         </div>
         <span class="pill done">متقدم</span>
       </div>
-      <div class="stu">
-        <div class="stu-num">٢</div>
+      <div class="stu" data-pct="92">
+        <div class="stu-num">٣</div>
         <div class="stu-main">
-          <div class="stu-name">طالب ٢</div>
+          <div class="stu-name">طالب ٣</div>
           <div class="stu-sub">١١ من ١٢ محاضرة</div>
           <div class="pbar"><i style="width:92%"></i></div>
         </div>
         <span class="pill done">متقدم</span>
       </div>
-      <div class="stu">
-        <div class="stu-num">٣</div>
+      <div class="stu" data-pct="83">
+        <div class="stu-num">٤</div>
         <div class="stu-main">
-          <div class="stu-name">طالب ٣</div>
+          <div class="stu-name">طالب ٤</div>
           <div class="stu-sub">١٠ من ١٢ محاضرة</div>
           <div class="pbar"><i style="width:83%"></i></div>
         </div>
         <span class="pill done">متقدم</span>
       </div>
-      <div class="stu">
-        <div class="stu-num">٤</div>
+      <div class="stu" data-pct="75">
+        <div class="stu-num">٥</div>
         <div class="stu-main">
-          <div class="stu-name">طالب ٤</div>
+          <div class="stu-name">طالب ٥</div>
+          <div class="stu-sub">٩ من ١٢ محاضرة</div>
+          <div class="pbar"><i style="width:75%"></i></div>
+        </div>
+        <span class="pill done">متقدم</span>
+      </div>
+      <div class="stu" data-pct="67">
+        <div class="stu-num">٦</div>
+        <div class="stu-main">
+          <div class="stu-name">طالب ٦</div>
           <div class="stu-sub">٨ من ١٢ محاضرة</div>
           <div class="pbar"><i style="width:67%"></i></div>
         </div>
         <span class="pill next">متوسط</span>
       </div>
-      <div class="stu">
-        <div class="stu-num">٥</div>
+      <div class="stu" data-pct="58">
+        <div class="stu-num">٧</div>
         <div class="stu-main">
-          <div class="stu-name">طالب ٥</div>
+          <div class="stu-name">طالب ٧</div>
           <div class="stu-sub">٧ من ١٢ محاضرة</div>
           <div class="pbar"><i style="width:58%"></i></div>
         </div>
         <span class="pill next">متوسط</span>
       </div>
-      <div class="stu">
-        <div class="stu-num">٦</div>
-        <div class="stu-main">
-          <div class="stu-name">طالب ٦</div>
-          <div class="stu-sub">٦ من ١٢ محاضرة</div>
-          <div class="pbar"><i style="width:50%"></i></div>
-        </div>
-        <span class="pill next">متوسط</span>
-      </div>
-      <div class="stu">
-        <div class="stu-num">٧</div>
-        <div class="stu-main">
-          <div class="stu-name">طالب ٧</div>
-          <div class="stu-sub">٤ من ١٢ محاضرة</div>
-          <div class="pbar low"><i style="width:33%"></i></div>
-        </div>
-        <span class="pill lock">محتاج متابعة</span>
-      </div>
-      <div class="stu">
+      <div class="stu" data-pct="42">
         <div class="stu-num">٨</div>
         <div class="stu-main">
           <div class="stu-name">طالب ٨</div>
-          <div class="stu-sub">٣ من ١٢ محاضرة</div>
-          <div class="pbar low"><i style="width:25%"></i></div>
+          <div class="stu-sub">٥ من ١٢ محاضرة</div>
+          <div class="pbar low"><i style="width:42%"></i></div>
         </div>
         <span class="pill lock">محتاج متابعة</span>
       </div>
-      <div class="stu">
+      <div class="stu" data-pct="33">
         <div class="stu-num">٩</div>
         <div class="stu-main">
           <div class="stu-name">طالب ٩</div>
-          <div class="stu-sub">٢ من ١٢ محاضرة</div>
-          <div class="pbar low"><i style="width:17%"></i></div>
+          <div class="stu-sub">٤ من ١٢ محاضرة</div>
+          <div class="pbar low"><i style="width:33%"></i></div>
         </div>
         <span class="pill lock">محتاج متابعة</span>
       </div>
@@ -581,6 +585,7 @@ a{color:inherit}
     document.getElementById('meterPct').textContent = ar(pct) + '٪';
     document.getElementById('meterLabel').textContent = 'خلصت ' + ar(done) + ' من ' + ar(TOTAL) + ' محاضرة';
     document.getElementById('dashDone').textContent = ar(done) + '/' + ar(TOTAL);
+    renderTeacher();
   }
 
   document.querySelectorAll('[data-lecture]').forEach(function(btn){
@@ -632,10 +637,11 @@ a{color:inherit}
     if(teacher){
       Object.keys(views).forEach(function(k){ views[k].hidden = true; });
       views.teacher.hidden = false;
+      var avg = renderTeacher();
       teacherLine.textContent = '٩ طلاب، ١٢ محاضرة';
-      meterLabel.textContent = 'متوسط إنجاز الفصل ٦٨٪';
-      meterPct.textContent = '٦٨٪';
-      meterBar.style.width = '68%';
+      meterLabel.textContent = 'متوسط إنجاز الفصل ' + ar(avg) + '٪';
+      meterPct.textContent = ar(avg) + '٪';
+      meterBar.style.width = avg + '%';
     } else {
       views.teacher.hidden = true;
       teacherLine.textContent = 'منهج كامل، ١٢ محاضرة';
@@ -647,6 +653,67 @@ a{color:inherit}
   document.querySelectorAll('.role').forEach(function(b){
     b.addEventListener('click', function(){ setRole(b.dataset.role); });
   });
+
+  /* ---------- class view: follows what the student side does ---------- */
+  var STU = [];
+  Array.prototype.slice.call(document.querySelectorAll('.stu')).forEach(function(row){
+    STU.push({
+      pct: +(row.dataset.pct || 0),
+      sub: row.querySelector('.stu-sub'),
+      bar: row.querySelector('.pbar'),
+      fill: row.querySelector('.pbar i'),
+      pill: row.querySelector('.pill')
+    });
+  });
+  var tAvg = document.getElementById('tAvg');
+  var tNeed = document.getElementById('tNeed');
+  var dashAvg = document.getElementById('dashAvg');
+  var examList = document.getElementById('examList');
+  var stuQuiz1 = document.getElementById('stuQuiz1');
+  var examPcts = [90, 80, 75];
+
+  function level(p){
+    if(p >= 75) return ['متقدم', 'pill done'];
+    if(p >= 50) return ['متوسط', 'pill next'];
+    return ['محتاج متابعة', 'pill lock'];
+  }
+
+  function renderTeacher(){
+    var sum = 0, need = 0;
+    STU.forEach(function(st, i){
+      var pct = (i === 0) ? Math.round(done / TOTAL * 100) : st.pct;
+      var dn = Math.round(pct * TOTAL / 100);
+      sum += pct;
+      if(pct < 50) need++;
+      st.sub.textContent = ar(dn) + ' من ' + ar(TOTAL) + ' محاضرة';
+      st.fill.style.width = pct + '%';
+      st.bar.className = 'pbar' + (pct < 50 ? ' low' : '');
+      var lv = level(pct);
+      st.pill.className = lv[1];
+      st.pill.textContent = lv[0];
+    });
+    var avg = Math.round(sum / STU.length);
+    if(tAvg) tAvg.textContent = ar(avg) + '٪';
+    if(tNeed) tNeed.textContent = ar(need);
+    return avg;
+  }
+
+  function addAttempt(score, total){
+    var pct = Math.round(score / total * 100);
+    examPcts.push(pct);
+    var row = document.createElement('div');
+    row.className = 'score';
+    row.innerHTML = '<span class="score-name">اختبار الاتزان الكيميائي (النهارده)</span>' +
+      '<span class="score-val' + (pct >= 75 ? ' good' : '') + '">' + ar(score) + ' من ' + ar(total) + '</span>';
+    examList.insertBefore(row, examList.firstChild);
+    while(examList.children.length > 5) examList.removeChild(examList.lastElementChild);
+    var m = Math.round(examPcts.reduce(function(a, b){ return a + b; }, 0) / examPcts.length);
+    if(dashAvg) dashAvg.textContent = ar(m) + '٪';
+    if(stuQuiz1){
+      stuQuiz1.hidden = false;
+      stuQuiz1.textContent = 'آخر اختبار: ' + ar(score) + ' من ' + ar(total);
+    }
+  }
 
   /* ---------- quiz ---------- */
   var QS = [
@@ -741,9 +808,9 @@ a{color:inherit}
     document.getElementById('qScore').textContent = ar(qScore);
     document.getElementById('qMsg').textContent =
       (timeout ? 'الوقت خلص. ' : '') +
-      (qScore === QS.length ? 'كل الإجابات صح. الوحدة دي تمام.' :
-       qScore >= 2 ? 'كويس، والأخطاء اتسجلت في لوحة المتابعة.' :
-       'محتاج تراجع الوحدة تاني، والأخطاء محفوظة للمدرس.');
+      (qScore === QS.length ? 'كل الإجابات صح. الوحدة دي تمام، والنتيجة ظهرت للمدرس.' :
+       qScore >= 2 ? 'كويس، والنتيجة اتسجلت في لوحتي وظاهرة للمدرس.' :
+       'محتاج تراجع الوحدة تاني، والنتيجة ظاهرة للمدرس.');
     var box = document.getElementById('qErrs');
     box.innerHTML = '';
     qWrong.forEach(function(w){
@@ -752,6 +819,7 @@ a{color:inherit}
       d.innerHTML = '<b>السؤال:</b> ' + w.q + '<br><b>الصح:</b> ' + w.right;
       box.appendChild(d);
     });
+    addAttempt(qScore, QS.length);
     say('النتيجة اتسجلت');
   }
 
