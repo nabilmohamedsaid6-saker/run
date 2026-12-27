@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الشاويش | بيتزا وكريب — ميت سهيل</title>
+<meta name="description" content="منيو الشاويش للبيتزا والكريب والحواوشي في ميت سهيل. اختار من المنيو وابعت أوردرك على واتساب، وتوصيل للمنازل.">
+<meta name="theme-color" content="#241509">
+<meta property="og:title" content="الشاويش | بيتزا وكريب">
+<meta property="og:description" content="بيتزا وكريب وحواوشي في ميت سهيل — اطلب على واتساب.">
+<meta property="og:image" content="assets/logo.jpg">
+<meta property="og:type" content="restaurant">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="apple-touch-icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <img src="assets/logo.jpg" alt="الشاويش">
+    <div><b>الشاويش</b><span>بيتزا وكريب</span></div>
+  </a>
+  <div class="spacer"></div>
+  <a class="icon-btn" href="tel:01207582016" aria-label="اتصل بينا">
+    <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.58 3.6a1 1 0 0 1-.25 1z"/></svg>
+  </a>
+  <a class="icon-btn wa" href="https://wa.me/201019029859" target="_blank" rel="noopener" aria-label="واتساب">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.2 1.1-1.6 1.2-.4 0-.9.1-1.5-.1a11 11 0 0 1-4.2-3.1c-.8-1.1-1.3-2.2-1.3-2.8 0-.6.3-1.1.6-1.4.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4.2.5.7 1.6.7 1.7 0 .1.1.2 0 .4 0 .1-.1.3-.2.4l-.4.5c-.1.1-.2.3-.1.5.2.3.7 1 1.3 1.5.9.8 1.6 1.1 1.9 1.2.2.1.4 0 .5-.1.1-.2.5-.6.7-.9.1-.2.3-.2.5-.1.2.1 1.3.6 1.5.7.2.1.3.2.3.3 0 .2 0 .7-.1 1z"/></svg>
+  </a>
+  <button class="icon-btn" id="openCart" aria-label="السلة">
+    <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M6 6 5 3H2"/></svg>
+    <span class="badge" id="topCount" hidden>0</span>
+  </button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <img class="logo" src="assets/logo.jpg" alt="لوجو الشاويش بيتزا وكريب">
+      <h1>الشاويش</h1>
+      <p class="sub">بيتزا · كريب · حواوشي</p>
+      <div class="addr">
+        <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>ميت سهيل</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://wa.me/201019029859" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.2 1.1-1.6 1.2-.4 0-.9.1-1.5-.1a11 11 0 0 1-4.2-3.1c-.8-1.1-1.3-2.2-1.3-2.8 0-.6.3-1.1.6-1.4.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4.2.5.7 1.6.7 1.7 0 .1.1.2 0 .4 0 .1-.1.3-.2.4l-.4.5c-.1.1-.2.3-.1.5.2.3.7 1 1.3 1.5.9.8 1.6 1.1 1.9 1.2.2.1.4 0 .5-.1.1-.2.5-.6.7-.9.1-.2.3-.2.5-.1.2.1 1.3.6 1.5.7.2.1.3.2.3.3 0 .2 0 .7-.1 1z"/></svg>
+          <bdi>0101 902 9859</bdi>
+        </a>
+        <a class="btn btn-ghost" href="tel:01207582016">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.58 3.6a1 1 0 0 1-.25 1z"/></svg>
+          <bdi>0120 758 2016</bdi>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="wrap">
+      <div>
+        <svg viewBox="0 0 24 24" class="si"><path d="M3 7h10v8H3z"/><path d="M13 10h4l4 4v1h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+        توصيل للمنازل
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" class="si"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M5.5 12h.01M18.5 12h.01"/></svg>
+        الدفع عند الاستلام
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" class="si"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.3A9 9 0 1 1 21 12z"/><path d="M8.5 9.5c0 3.3 2.7 6 6 6"/></svg>
+        الأوردر على واتساب
+      </div>
+    </div>
+  </section>
+
+  <nav class="cats" aria-label="أقسام المنيو">
+    <div class="scroller" id="cats"></div>
+  </nav>
+
+  <div id="menu"></div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <b>الشاويش — بيتزا وكريب</b>
+      <div class="addr" style="display:flex;align-items:center;gap:6px;color:#e7d3c1;font-size:14px">
+        <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#f0a63c;fill:none;stroke-width:2"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        ميت سهيل
+      </div>
+      <div class="links">
+        <a href="https://wa.me/201019029859" target="_blank" rel="noopener">واتساب: <bdi>01019029859</bdi></a>
+        <a href="tel:01207582016">تلفون: <bdi>01207582016</bdi></a>
+        <a href="orders.html">أوردرات اليوم (للمطعم)</a>
+      </div>
+      <small>الأسعار بالجنيه المصري وقابلة للتغيير — آخر تحديث للمنيو من المنيو المطبوع للفرع.</small>
+    </div>
+  </footer>
+</main>
+
+<div class="cartbar" id="cartbar">
+  <div class="info">
+    <b id="barCount">0 صنف</b>
+    <span>الإجمالي <span id="barTotal">0 ج.م</span></span>
+  </div>
+  <button class="go" id="barGo">
+    <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
+    إتمام الأوردر
+  </button>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="أوردرك">
+  <div class="sheet-head">
+    <b>أوردرك</b>
+    <div style="flex:1"></div>
+    <button class="close" id="sheetClose" aria-label="قفل">✕</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<div class="toast" id="toast"><span></span></div>
+
+<script src="assets/menu.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
