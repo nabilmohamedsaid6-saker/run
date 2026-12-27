@@ -668,14 +668,37 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
   .sheet{border-radius:20px 20px 0 0}
   .shopwrap{padding:0 12px}
 }
-/* wide cashier: keep the totals and the close button on screen */
+/* wide cashier: the bill panel fits the screen, the list gets the room */
 @media (min-width:1025px){
-  .incoming{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:10px;scrollbar-width:none}
+  .incoming{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:8px;scrollbar-width:none}
   .incoming::-webkit-scrollbar{display:none}
   .incoming .lb{flex:0 0 auto;margin-bottom:0}
-  .cart{max-height:calc(100vh - 160px)}
-  .cartfoot{flex:0 0 auto}
-  .cartbody{max-height:none}
+  .cart{max-height:calc(100vh - 150px)}
+  .cartbox{overflow:hidden}
+  .carthead{flex:0 0 auto;padding:9px 13px}
+  .cartbody{flex:1 1 auto;min-height:0;max-height:none;padding:6px 10px}
+  .cartfoot{flex:0 0 auto;padding:8px 12px 9px}
+  .cartfoot .typerow{margin-bottom:6px}
+  .cartfoot .typerow .chip{height:29px}
+  .cartfoot .field{margin-bottom:5px}
+  .cartfoot .field>span{margin-bottom:2px}
+  .cartfoot .inp{height:33px}
+  .cartfoot .row2{gap:8px}
+  .cartfoot .tot{padding:0;line-height:1.5}
+  .cartfoot .tot.grand{margin-top:4px;padding-top:5px}
+  .cartfoot .tot.grand b{font-size:19px}
+  .cartfoot .btn-block{margin-top:6px!important}
+  .cartfoot .btn{height:36px}
+  .cartfoot .btn-sm{height:27px;margin-top:2px!important}
+  .cartbody .line{align-items:center;padding:6px 3px}
+  .cartbody .line .tx{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:9px;align-items:center}
+  .cartbody .line .tx b{grid-column:1;grid-row:1}
+  .cartbody .line .tx>span{grid-column:1;grid-row:2}
+  .cartbody .line .tx .step{grid-column:2;grid-row:1/span 2;margin-top:0}
+  .cartbody .line .amt{padding-top:0}
+}
+@media (max-width:1024px){
+  .row2.na{display:block}
 }
 
 /* wide shop */
@@ -1292,8 +1315,8 @@ function cartFieldsHTML(){
     h += '<div class="row2"><label class="field"><span>المنطقة</span><select class="inp" data-bind="cartzone">' +
       z.map(x => '<option value="' + x.id + '"' + (U.zone === x.id ? ' selected' : '') + '>' + esc(x.n) + ' — ' + x.fee + ' ج.م</option>').join('') +
       '</select></label><label class="field"><span>التليفون</span><input class="inp" dir="ltr" data-bind="cust.phone" value="' + esc(U.cust.phone) + '" placeholder="01xxxxxxxxx" inputmode="tel"></label></div>' +
-      '<label class="field"><span>الاسم</span><input class="inp" data-bind="cust.name" value="' + esc(U.cust.name) + '" placeholder="اسم العميل"></label>' +
-      '<label class="field"><span>العنوان</span><input class="inp" data-bind="cust.addr" value="' + esc(U.cust.addr) + '" placeholder="الشارع والعمارة"></label>';
+      '<div class="row2 na"><label class="field"><span>الاسم</span><input class="inp" data-bind="cust.name" value="' + esc(U.cust.name) + '" placeholder="اسم العميل"></label>' +
+      '<label class="field"><span>العنوان</span><input class="inp" data-bind="cust.addr" value="' + esc(U.cust.addr) + '" placeholder="الشارع والعمارة"></label></div>';
   } else if (U.otype === 'pickup') {
     h += '<div class="row2"><label class="field"><span>الاسم</span><input class="inp" data-bind="cust.name" value="' + esc(U.cust.name) + '" placeholder="اسم العميل"></label>' +
       '<label class="field"><span>التليفون</span><input class="inp" dir="ltr" data-bind="cust.phone" value="' + esc(U.cust.phone) + '" placeholder="01xxxxxxxxx" inputmode="tel"></label></div>';
