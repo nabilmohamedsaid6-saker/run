@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080807">
+  <meta name="robots" content="noindex,nofollow">
+  <title>منه — رأس السنة ٢٠٢٧</title>
+  <link rel="preload" as="image" href="./assets/01.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="./fonts/aref-ruqaa-700.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./fonts/ibm-plex-arabic-300.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="scene intro" id="intro">
+      <p class="intro__name">لمنه</p>
+      <button class="intro__button" id="beginButton" type="button">
+        <span class="intro__light" aria-hidden="true"></span>
+        <span class="intro__prompt">اضغطي هنا</span>
+      </button>
+    </section>
+
+    <section class="scene identity" id="identity">
+      <div class="identity__content">
+        <h1 class="identity__title reveal">منه</h1>
+        <span class="identity__rule" aria-hidden="true"><i></i><i></i></span>
+        <p class="identity__date reveal">رأس السنة ٢٠٢٧</p>
+        <p class="identity__line reveal">في كل صورة من دول، انتِ أول واحدة بتضحكي.</p>
+        <figure class="identity__photo reveal">
+          <img src="./assets/01.webp" width="675" height="1200" alt="منه في صورة ليلية" fetchpriority="high" loading="eager" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="scene film-section" id="photos">
+      <div class="film__counter" id="photoCounter" aria-live="polite">٢ / ٩</div>
+      <div class="film__rail" id="filmRail" tabindex="0">
+        <figure class="film__item" data-number="2">
+          <img src="./assets/02.webp" width="899" height="1200" alt="واحنا صغيرين" loading="lazy" decoding="async">
+          <figcaption>واحنا صغيرين</figcaption>
+        </figure>
+        <figure class="film__item" data-number="3">
+          <img src="./assets/03.webp" width="1200" height="899" alt="بالليل في الملاهي" loading="lazy" decoding="async">
+          <figcaption>بالليل في الملاهي</figcaption>
+        </figure>
+        <figure class="film__item" data-number="4">
+          <img src="./assets/04.webp" width="1200" height="675" alt="يوم البحر" loading="lazy" decoding="async">
+          <figcaption>يوم البحر</figcaption>
+        </figure>
+        <figure class="film__item" data-number="5">
+          <img src="./assets/05.webp" width="675" height="1200" alt="قعدة على البحر" loading="lazy" decoding="async">
+          <figcaption>قعدة على البحر</figcaption>
+        </figure>
+        <figure class="film__item" data-number="6">
+          <img src="./assets/06.webp" width="1200" height="675" alt="على البحر بالليل" loading="lazy" decoding="async">
+          <figcaption>على البحر بالليل</figcaption>
+        </figure>
+        <figure class="film__item" data-number="7">
+          <img src="./assets/07.webp" width="1200" height="675" alt="تحت النور" loading="lazy" decoding="async">
+          <figcaption>تحت النور</figcaption>
+        </figure>
+        <figure class="film__item" data-number="8">
+          <img src="./assets/08.webp" width="1200" height="675" alt="مع بعض" loading="lazy" decoding="async">
+          <figcaption>مع بعض</figcaption>
+        </figure>
+        <figure class="film__item" data-number="9">
+          <img src="./assets/09.webp" width="899" height="1200" alt="ضحكتك" loading="lazy" decoding="async">
+          <figcaption>ضحكتك</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="letter" id="letter">
+      <article class="letter__line letter__line--first">
+        <p class="letter__salute reveal">منه،</p>
+        <p class="letter__text reveal">في كل صورة من دول، انتِ أول واحدة بتضحكي.</p>
+      </article>
+      <article class="letter__line">
+        <p class="letter__text reveal">في البحر، على الحجر، بالليل تحت النور — <em>الضحكة</em> بتيجي قبلك.</p>
+      </article>
+      <article class="letter__line">
+        <p class="letter__text reveal">السنة اللي فاتت كانت أحلى <em>بسببك</em>.</p>
+      </article>
+      <article class="letter__line">
+        <p class="letter__text reveal">كل سنة وانتِ بخير، وكل سنة الضحكة دي <em>معاك</em>.</p>
+      </article>
+    </section>
+
+    <section class="scene moment" id="moment">
+      <div class="moment__center">
+        <button class="moment__button" id="playButton" type="button" aria-pressed="false">
+          <span class="moment__point" aria-hidden="true"></span>
+          <span>صوت نبيل</span>
+        </button>
+        <audio id="voice" preload="none">
+          <source src="./assets/voice.m4a" type="audio/mp4">
+        </audio>
+        <div class="moment__reveal" id="momentReveal" hidden>
+          <p class="moment__final">كل سنة وانتِ بخير، وكل سنة الضحكة دي <em>معاك</em>.</p>
+          <img class="moment__strip" src="./assets/strip.webp" width="1197" height="140" alt="الصور التسع" loading="lazy" decoding="async">
+          <a class="moment__save" href="./assets/strip.webp" download="gift-2027-strip.webp">احفظي الشريط</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene signature" id="signature">
+      <div class="signature__ring">
+        <p class="signature__name">نبيل</p>
+        <span class="signature__rule" aria-hidden="true"></span>
+        <p class="signature__date">رأس السنة ٢٠٢٧</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
