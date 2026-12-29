@@ -359,9 +359,11 @@ export async function mountGallery3D({ experience, gallery, canvas, counter }) {
       material.map = loadedTexture;
       material.color.set(0xffffff);
       material.needsUpdate = true;
+      startLoop();
     }, undefined, function () {
       material.color.set(0xe8c9a8);
       material.needsUpdate = true;
+      startLoop();
     });
     textureCache.set(index, texture);
   }
@@ -507,6 +509,15 @@ export async function mountGallery3D({ experience, gallery, canvas, counter }) {
     camera.lookAt(finalLook);
     updateMotes(now / 1000);
     renderer.render(scene, camera);
+
+    const settled = camera.position.distanceToSquared(targetPosition) < 0.0004
+      && currentLook.distanceToSquared(targetLook) < 0.0004
+      && Math.abs(currentYaw - targetYaw) < 0.002
+      && Math.abs(currentPitch - targetPitch) < 0.002;
+    if (settled) {
+      lastFrameTime = 0;
+      return;
+    }
 
     if (dt > 0.042) slowFrames += 1;
     else slowFrames = Math.max(0, slowFrames - 1);
