@@ -10,8 +10,8 @@
   <title>منه — رأس السنة ٢٠٢٧</title>
   <link rel="preload" as="font" href="./fonts/aref-ruqaa-700.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="./fonts/ibm-plex-arabic-300.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style-v10.css">
-  <script src="./script-v12.js" defer></script>
+  <link rel="stylesheet" href="./style-v11.css">
+  <script src="./script-v13.js" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -36,6 +36,7 @@
           <span class="walk-hints__icon"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><ellipse cx="10" cy="21" rx="4" ry="7" transform="rotate(-24 10 21)"/><ellipse cx="21.5" cy="10.5" rx="4" ry="7" transform="rotate(-24 21.5 10.5)"/><circle cx="5.2" cy="13.8" r="1.35"/><circle cx="7.1" cy="11.8" r="1.2"/><circle cx="9.3" cy="10.7" r="1.05"/><circle cx="11.5" cy="10.4" r=".9"/><circle cx="16.8" cy="3.4" r="1.35"/><circle cx="18.9" cy="2" r="1.2"/><circle cx="21.1" cy="1.2" r="1.05"/><circle cx="23.3" cy="1.3" r=".9"/></svg></span>
         </div>
         <button class="walk-forward" id="walkForwardButton" type="button" aria-label="ذراع تحكم للحركة في الممر"><span class="walk-forward__knob" aria-hidden="true"></span></button>
+        <button class="door-open-button" id="doorOpenButton" type="button" hidden>افتحي الباب</button>
       </div>
       <section class="scene identity" id="identity">
       <div class="identity__halo" aria-hidden="true"></div>
@@ -77,6 +78,7 @@
           </div>
           <p class="gallery__counter" id="photoCounter" dir="ltr" aria-live="polite">٠ من ٥</p>
         </div>
+        <button class="gallery__fallback-door" id="fallbackDoorButton" type="button">افتحي الباب</button>
       </section>
     </div>
 
