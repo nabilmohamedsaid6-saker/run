@@ -7,11 +7,10 @@
   <meta name="theme-color" content="#fff6ea">
   <meta name="robots" content="noindex,nofollow">
   <title>منه — رأس السنة ٢٠٢٧</title>
-  <link rel="preload" as="image" href="./assets/01.webp" fetchpriority="high">
   <link rel="preload" as="font" href="./fonts/aref-ruqaa-700.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="./fonts/ibm-plex-arabic-300.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style-v3.css">
-  <script src="./script-v3.js" defer></script>
+  <link rel="stylesheet" href="./style-v4.css">
+  <script src="./script-v4.js" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -28,72 +27,68 @@
       <div class="intro__ribbon" aria-hidden="true"></div>
     </section>
 
-    <section class="scene identity" id="identity">
+    <div class="walk-experience" id="walkExperience">
+      <div class="walk-experience__sticky" aria-hidden="true">
+        <canvas class="walk-experience__canvas" id="galleryCanvas" aria-hidden="true"></canvas>
+      </div>
+      <section class="scene identity" id="identity">
       <div class="identity__halo" aria-hidden="true"></div>
       <div class="identity__content">
         <h1 class="identity__title reveal">منه</h1>
         <span class="identity__rule" aria-hidden="true"><i></i><i></i></span>
         <p class="identity__date reveal">رأس السنة ٢٠٢٧</p>
         <p class="identity__line reveal">في كل صورة من دول، انتِ أول واحدة بتضحكي.</p>
-        <figure class="identity__photo reveal">
-          <img src="./assets/01.webp" width="675" height="1200" alt="منه في صورة ليلية" fetchpriority="high" loading="eager" decoding="async">
-        </figure>
       </div>
       <span class="identity__flower identity__flower--a" aria-hidden="true">✿</span>
       <span class="identity__flower identity__flower--b" aria-hidden="true">✦</span>
     </section>
 
-    <section class="gallery-story" id="photos" aria-label="الصور التسع">
-      <div class="gallery__stage" id="galleryStage">
-        <div class="gallery__wall" aria-hidden="true">
-          <span class="gallery__sconce gallery__sconce--left"></span>
-          <span class="gallery__sconce gallery__sconce--right"></span>
-          <span class="gallery__floor"></span>
-          <span class="gallery__ceiling"></span>
+      <section class="gallery-story" id="photos" aria-label="الصور التسع">
+        <div class="gallery__stage" id="galleryStage">
+          <div class="gallery__fallback" id="galleryFallback">
+            <div class="gallery__room" id="galleryRoom">
+              <figure class="gallery__frame" data-index="0" data-number="1">
+                <div class="gallery__mat"><img src="./assets/01.webp" width="675" height="1200" alt="منه في صورة ليلية" loading="lazy" decoding="async"></div>
+                <figcaption>منه</figcaption>
+              </figure>
+              <figure class="gallery__frame" data-index="1" data-number="2">
+                <div class="gallery__mat"><img src="./assets/02.webp" width="899" height="1200" alt="واحنا صغيرين" loading="lazy" decoding="async"></div>
+                <figcaption>واحنا صغيرين</figcaption>
+              </figure>
+              <figure class="gallery__frame" data-index="2" data-number="3">
+                <div class="gallery__mat"><img src="./assets/03.webp" width="1200" height="899" alt="بالليل في الملاهي" loading="lazy" decoding="async"></div>
+                <figcaption>بالليل في الملاهي</figcaption>
+              </figure>
+              <figure class="gallery__frame" data-index="3" data-number="4">
+                <div class="gallery__mat"><img src="./assets/04.webp" width="1200" height="675" alt="يوم البحر" loading="lazy" decoding="async"></div>
+                <figcaption>يوم البحر</figcaption>
+              </figure>
+              <figure class="gallery__frame" data-index="4" data-number="5">
+                <div class="gallery__mat"><img src="./assets/05.webp" width="675" height="1200" alt="قعدة على البحر" loading="lazy" decoding="async"></div>
+                <figcaption>قعدة على البحر</figcaption>
+              </figure>
+              <figure class="gallery__frame" data-index="5" data-number="6">
+                <div class="gallery__mat"><img src="./assets/06.webp" width="1200" height="675" alt="على البحر بالليل" loading="lazy" decoding="async"></div>
+                <figcaption>على البحر بالليل</figcaption>
+              </figure>
+              <figure class="gallery__frame" data-index="6" data-number="7">
+                <div class="gallery__mat"><img src="./assets/07.webp" width="1200" height="675" alt="تحت النور" loading="lazy" decoding="async"></div>
+                <figcaption>تحت النور</figcaption>
+              </figure>
+              <figure class="gallery__frame" data-index="7" data-number="8">
+                <div class="gallery__mat"><img src="./assets/08.webp" width="1200" height="675" alt="مع بعض" loading="lazy" decoding="async"></div>
+                <figcaption>مع بعض</figcaption>
+              </figure>
+              <figure class="gallery__frame" data-index="8" data-number="9">
+                <div class="gallery__mat"><img src="./assets/09.webp" width="899" height="1200" alt="ضحكتك" loading="lazy" decoding="async"></div>
+                <figcaption>ضحكتك</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p class="gallery__counter" id="photoCounter" dir="ltr" aria-live="polite">١ / ٩</p>
         </div>
-        <span class="gallery__glimmer gallery__glimmer--one" aria-hidden="true"></span>
-        <span class="gallery__glimmer gallery__glimmer--two" aria-hidden="true"></span>
-        <span class="gallery__glimmer gallery__glimmer--three" aria-hidden="true"></span>
-        <span class="gallery__glimmer gallery__glimmer--four" aria-hidden="true"></span>
-        <span class="gallery__glimmer gallery__glimmer--five" aria-hidden="true"></span>
-        <div class="gallery__room" id="galleryRoom">
-
-          <figure class="gallery__frame gallery__frame--right" data-index="0" data-number="2">
-            <div class="gallery__mat"><img src="./assets/02.webp" width="899" height="1200" alt="واحنا صغيرين" loading="lazy" decoding="async"></div>
-            <figcaption>واحنا صغيرين</figcaption>
-          </figure>
-          <figure class="gallery__frame gallery__frame--left" data-index="1" data-number="3">
-            <div class="gallery__mat"><img src="./assets/03.webp" width="1200" height="899" alt="بالليل في الملاهي" loading="lazy" decoding="async"></div>
-            <figcaption>بالليل في الملاهي</figcaption>
-          </figure>
-          <figure class="gallery__frame gallery__frame--right" data-index="2" data-number="4">
-            <div class="gallery__mat"><img src="./assets/04.webp" width="1200" height="675" alt="يوم البحر" loading="lazy" decoding="async"></div>
-            <figcaption>يوم البحر</figcaption>
-          </figure>
-          <figure class="gallery__frame gallery__frame--left" data-index="3" data-number="5">
-            <div class="gallery__mat"><img src="./assets/05.webp" width="675" height="1200" alt="قعدة على البحر" loading="lazy" decoding="async"></div>
-            <figcaption>قعدة على البحر</figcaption>
-          </figure>
-          <figure class="gallery__frame gallery__frame--right" data-index="4" data-number="6">
-            <div class="gallery__mat"><img src="./assets/06.webp" width="1200" height="675" alt="على البحر بالليل" loading="lazy" decoding="async"></div>
-            <figcaption>على البحر بالليل</figcaption>
-          </figure>
-          <figure class="gallery__frame gallery__frame--left" data-index="5" data-number="7">
-            <div class="gallery__mat"><img src="./assets/07.webp" width="1200" height="675" alt="تحت النور" loading="lazy" decoding="async"></div>
-            <figcaption>تحت النور</figcaption>
-          </figure>
-          <figure class="gallery__frame gallery__frame--right" data-index="6" data-number="8">
-            <div class="gallery__mat"><img src="./assets/08.webp" width="1200" height="675" alt="مع بعض" loading="lazy" decoding="async"></div>
-            <figcaption>مع بعض</figcaption>
-          </figure>
-          <figure class="gallery__frame gallery__frame--left" data-index="7" data-number="9">
-            <div class="gallery__mat"><img src="./assets/09.webp" width="899" height="1200" alt="ضحكتك" loading="lazy" decoding="async"></div>
-            <figcaption>ضحكتك</figcaption>
-          </figure>
-        </div>
-        <p class="gallery__counter" id="photoCounter" dir="ltr" aria-live="polite">٢ / ٩</p>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="letter" id="letter">
       <article class="letter__line letter__line--first">
