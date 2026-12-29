@@ -180,8 +180,8 @@ button:focus-visible, canvas:focus-visible {
 .gallery__ceiling { position: absolute; top: 0; right: -15%; left: -15%; height: 13%; border-bottom: 1px solid rgba(255,246,234,.35); background: linear-gradient(180deg, #5c1b4a, rgba(141,24,91,.08)); }
 .gallery__room { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.45rem; width: min(100%, 26rem); margin-inline: auto; transform-style: preserve-3d; }
 .gallery__frame { position: relative; margin: 0; padding: .7rem .7rem .8rem; border: 1px solid #d2a04a; border-radius: .8rem; background: linear-gradient(145deg, #fffdf7, #f1d6ac 45%, #fff9eb); box-shadow: 0 10px 27px rgba(55,15,46,.3), 0 0 14px rgba(255,205,112,.33), inset 0 0 0 2px rgba(255,255,255,.72); text-align: center; }
-.gallery__mat { display: grid; place-items: center; width: 100%; height: min(52svh, 27rem); min-height: 14rem; padding: .38rem; overflow: hidden; border: 1px solid rgba(141,24,91,.24); border-radius: .48rem; background: linear-gradient(145deg, #f8e5d9, #fffaf2); }
-.gallery__mat img { display: block; width: 100%; height: auto; max-height: 100%; object-fit: contain; border-radius: .25rem; }
+.gallery__mat { display: grid; place-items: center; width: 100%; height: auto; min-height: 0; padding: .38rem; overflow: hidden; border: 1px solid rgba(141,24,91,.24); border-radius: .48rem; background: linear-gradient(145deg, #f8e5d9, #fffaf2); }
+.gallery__mat img { display: block; width: 100%; height: auto; max-height: min(52svh, 27rem); object-fit: contain; border-radius: .25rem; }
 .gallery__frame figcaption { padding: .52rem .2rem .05rem; color: var(--ink); font-size: 1rem; line-height: 1.7; }
 .gallery__counter { display: none; direction: ltr; unicode-bidi: bidi-override; position: absolute; z-index: 3; top: max(1rem, env(safe-area-inset-top)); right: 1rem; margin: 0; padding: .38rem .85rem; border: 1px solid rgba(255,244,227,.55); border-radius: 2rem; color: #fffaf3; background: rgba(66,18,54,.9); font-size: .92rem; line-height: 1.5; box-shadow: 0 4px 12px rgba(48,15,41,.2); }
 .gallery-story--immersive { height: 600vh; height: 600svh; padding: 0; }
@@ -231,6 +231,7 @@ button:focus-visible, canvas:focus-visible {
 .moment__final { margin: 0; color: var(--magenta-dark); font-size: clamp(1.32rem, 5.4vw, 2rem); font-weight: 400; line-height: 1.95; text-align: center; }
 .moment__final em { color: #80521a; font-style: normal; }
 .moment__scratch-cover { position: absolute; z-index: 2; inset: 0; display: block; width: 100%; height: 100%; min-height: 15rem; border-radius: inherit; touch-action: none; cursor: crosshair; }
+.moment__scratch-cover[hidden], .moment__keepsake[hidden] { display: none !important; }
 .moment__confetti { position: absolute; z-index: 4; inset: 0; overflow: hidden; pointer-events: none; }
 .moment__confetti i { position: absolute; top: 42%; left: 50%; width: .65rem; height: 1rem; border-radius: .2rem; background: var(--confetti, var(--coral)); opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
 .moment__confetti.is-burst i { animation: confetti-fly 1.2s cubic-bezier(.12,.58,.38,1) both; }
@@ -238,7 +239,6 @@ button:focus-visible, canvas:focus-visible {
 .moment__button[aria-pressed="true"] { background: linear-gradient(145deg, #4c7d65, #275e4b); }
 .moment__point { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; color: var(--ink); background: var(--gold-bright); font-size: 1.1rem; }
 .moment__keepsake { display: grid; justify-items: center; gap: .9rem; width: 100%; }
-.moment__keepsake[hidden] { display: none; }
 .keepsake__canvas { display: block; width: min(76vw, 19rem); height: auto; border: 1px solid var(--gold); border-radius: .8rem; background: var(--cream); box-shadow: 0 10px 30px rgba(85,17,63,.2); }
 .moment__save { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; padding: .7rem; border: 1px solid rgba(152,99,35,.72); border-radius: 50%; color: #fffaf4; background: linear-gradient(145deg, #a52a69, #681246); box-shadow: 0 6px 16px rgba(85,17,63,.22); cursor: pointer; }
 .moment__save svg { width: 100%; height: 100%; }

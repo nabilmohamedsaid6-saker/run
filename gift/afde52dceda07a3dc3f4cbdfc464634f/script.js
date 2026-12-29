@@ -80,10 +80,19 @@
         var distance = Math.abs(index - progress);
         var opacity = index === first ? 1 - fraction * 0.18 : (index === next ? fraction * 0.82 : 0);
         var visible = index === first || index === next;
+        var image = frame.querySelector(".gallery__mat img");
         var photo = frame.querySelector(".gallery__mat");
+        if (image && visible) {
+          image.loading = "eager";
+          if (image.dataset.galleryLoadWatch !== "true") {
+            image.dataset.galleryLoadWatch = "true";
+            image.addEventListener("load", queueGallery, { once: true });
+          }
+        }
+        var imageReady = Boolean(image && image.complete && image.naturalWidth > 0);
         frame.style.transform = "translate3d(-50%,-50%," + depth + "px) rotateY(" + yaw + "deg)";
-        frame.style.opacity = visible ? "1" : "0";
-        if (photo) photo.style.opacity = String(visible ? clamp(opacity, 0, 1) : 0);
+        frame.style.opacity = visible && imageReady ? String(clamp(opacity, 0, 1)) : "0";
+        if (photo) photo.style.opacity = "1";
         frame.style.zIndex = index === first ? "101" : (index === next ? "100" : String(90 - Math.round(distance * 4)));
         frame.classList.toggle("is-current", index === active);
       });
@@ -325,8 +334,13 @@
     if (finalMessage) finalMessage.setAttribute("aria-hidden", "false");
     makeConfetti();
     playVoice();
-    if (keepsake) keepsake.hidden = false;
-    drawKeepsake().catch(function () { keepsakeReady = false; });
+    if (keepsake) {
+      drawKeepsake().then(function () {
+        keepsake.hidden = false;
+      }).catch(function () {
+        keepsakeReady = false;
+      });
+    }
   }
 
   function prepareScratch() {
