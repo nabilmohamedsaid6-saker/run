@@ -574,12 +574,20 @@ async function Wv({
       (n.textContent = pu[ki.size] + " من " + pu[o.length]),
       F(P));
   }
+  let approachStart = 0,
+    approachFromX = 0,
+    approachFromYaw = 0,
+    approaching = !1;
   function _t() {
     Gn ||
       ((Gn = !0),
       (bn = !1),
       s.classList.remove("is-walking"),
-      (s.disabled = !0));
+      (s.disabled = !0),
+      (approaching = !0),
+      (approachStart = 0),
+      (approachFromX = _.position.x),
+      (approachFromYaw = Sn));
   }
   function updateStick(P) {
     let r = s.getBoundingClientRect(),
@@ -800,6 +808,14 @@ async function Wv({
     vi = P;
     ei = P;
     It(it);
+    if (approaching) {
+      approachStart || (approachStart = P);
+      let settle = Math.min(1, (P - approachStart) / 900),
+        ease = 1 - Math.pow(1 - settle, 3);
+      (_.position.x = approachFromX * (1 - ease)),
+        (Sn = approachFromYaw * (1 - ease));
+      settle >= 1 && ((approaching = !1), (_.position.x = 0), (Sn = 0));
+    }
     if (doorOpening) {
       doorAnimationStart || (doorAnimationStart = P);
       let opening = Math.min(1, (P - doorAnimationStart) / 360);
@@ -834,7 +850,7 @@ async function Wv({
         yi = 0;
       }
       un = requestAnimationFrame(Me);
-    } else if (doorOpening) un = requestAnimationFrame(Me);
+    } else if (doorOpening || approaching) un = requestAnimationFrame(Me);
     else vi = 0;
   }
   function qt() {
