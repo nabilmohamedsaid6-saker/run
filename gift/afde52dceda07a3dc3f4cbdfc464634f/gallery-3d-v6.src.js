@@ -30,8 +30,8 @@ import {
 const DIGITS = '٠١٢٣٤٥٦٧٨٩';
 const UP = new Vector3(0, 1, 0);
 
-export async function mountGallery3D({ experience, gallery, canvas, counter }) {
-  if (!experience || !gallery || !canvas || !counter) return null;
+export async function mountGallery3D({ experience, gallery, canvas, counter, walkButton, hints }) {
+  if (!experience || !gallery || !canvas || !counter || !walkButton || !hints) return null;
   const frames = Array.from(gallery.querySelectorAll('.gallery__frame'));
   if (frames.length !== 9 || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
 
@@ -301,39 +301,24 @@ export async function mountGallery3D({ experience, gallery, canvas, counter }) {
   );
   scene.add(moteCloud);
 
-  const frameStops = records.map(record => {
-    const side = record.side;
-    return {
-      position: new Vector3(side * (roomWidth / 2 - 2.15), 1.62, record.z + 1.35),
-      look: new Vector3(side * (roomWidth / 2 - 0.28), 2.65, record.z)
-    };
-  });
-  const portalStop = {
-    position: new Vector3(0, 1.62, -56.2),
-    look: new Vector3(0, 2.25, -60.4)
-  };
-  const targetPosition = frameStops[0].position.clone();
-  const targetLook = frameStops[0].look.clone();
-  const currentLook = targetLook.clone();
   const direction = new Vector3();
-  const right = new Vector3();
-  const finalLook = new Vector3();
-  let targetProgress = 0;
-  let currentYaw = 0;
-  let currentPitch = 0;
-  let targetYaw = 0;
-  let targetPitch = 0;
+  const viewTarget = new Vector3();
+  const forward = new Vector3();
+  let cameraYaw = 0;
+  let cameraPitch = 0;
   let pointerId = null;
-  let lookDragging = false;
-  let gestureMode = null;
+  let walkPointerId = null;
   let lastPointerX = 0;
   let lastPointerY = 0;
+  let walkHeld = false;
   let inView = false;
   let animationId = 0;
   let lastFrameTime = 0;
   let lastRenderTime = 0;
   let slowFrames = 0;
   let textureFocus = -1;
+  let endpointReached = false;
+  const visited = new Set();
   const textureCache = new Map();
   const resizeObserver = new ResizeObserver(resize);
   const intersectionObserver = new IntersectionObserver(onVisibility, { threshold: 0.01 });
@@ -384,50 +369,84 @@ export async function mountGallery3D({ experience, gallery, canvas, counter }) {
     needed.forEach(loadTexture);
   }
 
-  function interpolateStops(route) {
-    const lastFrame = frameStops.length - 1;
-    let from;
-    let to;
-    let mix;
-    if (route <= lastFrame) {
-      const lower = Math.min(lastFrame - 1, Math.floor(route));
-      from = frameStops[Math.max(0, lower)];
-      to = frameStops[Math.min(lastFrame, lower + 1)];
-      mix = route >= lastFrame ? 1 : route - Math.floor(route);
-      if (route === 0) mix = 0;
-    } else {
-      from = frameStops[lastFrame];
-      to = portalStop;
-      mix = clamp((route - lastFrame) / 2, 0, 1);
+  function wrapAngle(value) {
+    return Math.atan2(Math.sin(value), Math.cos(value));
+  }
+
+  function hideHints() {
+    if (hints.hidden || hints.classList.contains('is-hiding')) return;
+    hints.classList.add('is-hiding');
+    window.setTimeout(function () {
+      hints.hidden = true;
+      hints.classList.remove('is-hiding');
+    }, 500);
+    try { localStorage.setItem('mana-free-roam-used', '1'); } catch (_error) {}
+  }
+
+  function applyCameraLook() {
+    const cosPitch = Math.cos(cameraPitch);
+    direction.set(Math.sin(cameraYaw) * cosPitch, Math.sin(cameraPitch), -Math.cos(cameraYaw) * cosPitch).normalize();
+    viewTarget.copy(camera.position).addScaledVector(direction, 9);
+    camera.lookAt(viewTarget);
+  }
+
+  function updateVisited() {
+    let nearestIndex = 0;
+    let nearestDistance = Infinity;
+    const viewX = Math.sin(cameraYaw);
+    const viewZ = -Math.cos(cameraYaw);
+    records.forEach(function (record) {
+      const photoX = record.side * (roomWidth / 2 - 0.35);
+      const dx = photoX - camera.position.x;
+      const dz = record.z - camera.position.z;
+      const horizontalDistance = Math.hypot(dx, dz);
+      const fullDistance = Math.hypot(horizontalDistance, 2.68 - camera.position.y);
+      if (fullDistance < nearestDistance) {
+        nearestDistance = fullDistance;
+        nearestIndex = record.index;
+      }
+      if (fullDistance < 7.2 && horizontalDistance > 0 && (dx * viewX + dz * viewZ) / horizontalDistance > 0.92) {
+        visited.add(record.index);
+      }
+    });
+    counter.textContent = DIGITS[visited.size] + ' / ' + DIGITS[records.length];
+    counter.hidden = visited.size === records.length;
+    updateTextureWindow(nearestIndex);
+  }
+
+  function finishRoam() {
+    if (endpointReached) return;
+    endpointReached = true;
+    walkHeld = false;
+    walkButton.classList.remove('is-walking');
+    walkButton.disabled = true;
+    window.setTimeout(function () {
+      const letter = document.getElementById('letter');
+      if (letter) letter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300);
+  }
+
+  function advanceWalk(dt) {
+    if (!walkHeld || endpointReached) return;
+    const step = Math.min(dt, 0.06) * 2.15;
+    forward.set(Math.sin(cameraYaw), 0, -Math.cos(cameraYaw));
+    camera.position.x = clamp(camera.position.x + forward.x * step, -3.2, 3.2);
+    camera.position.z = clamp(camera.position.z + forward.z * step, -59.2, 0.75);
+    camera.position.y = 1.62;
+    updateVisited();
+    if (camera.position.z < -58.4 && Math.abs(camera.position.x) < 1.35 && visited.size === records.length) {
+      finishRoam();
     }
-    targetPosition.lerpVectors(from.position, to.position, mix);
-    targetLook.lerpVectors(from.look, to.look, mix);
-  }
-
-  function updateFromScroll() {
-    const maxScroll = Math.max(1, gallery.offsetHeight - window.innerHeight);
-    const rect = gallery.getBoundingClientRect();
-    const progress = clamp(-rect.top / maxScroll, 0, 1);
-    targetProgress = progress * (records.length + 1);
-    interpolateStops(targetProgress);
-    const activeIndex = Math.min(records.length - 1, Math.floor(Math.min(targetProgress, records.length - 1)));
-    counter.textContent = DIGITS[activeIndex + 1] + ' / ' + DIGITS[records.length];
-    updateTextureWindow(activeIndex);
-    startLoop();
-  }
-
-  function onScroll() {
-    updateFromScroll();
   }
 
   function onPointerDown(event) {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
-    if (pointerId !== null) return;
+    if (pointerId !== null || endpointReached) return;
     pointerId = event.pointerId;
     lastPointerX = event.clientX;
     lastPointerY = event.clientY;
-    gestureMode = null;
-    lookDragging = false;
+    hideHints();
+    if (event.cancelable) event.preventDefault();
     try { canvas.setPointerCapture(event.pointerId); } catch (_error) {}
   }
 
@@ -435,38 +454,63 @@ export async function mountGallery3D({ experience, gallery, canvas, counter }) {
     if (pointerId !== event.pointerId) return;
     const dx = event.clientX - lastPointerX;
     const dy = event.clientY - lastPointerY;
-    if (!gestureMode && Math.abs(dx) + Math.abs(dy) > 5) {
-      gestureMode = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'look' : 'walk';
-      lookDragging = gestureMode === 'look';
-    }
-    if (gestureMode === 'look') {
-      targetYaw = clamp(targetYaw - dx * 0.0042, -0.56, 0.56);
-      targetPitch = clamp(targetPitch + dy * 0.0024, -0.16, 0.16);
-      if (event.cancelable) event.preventDefault();
-      startLoop();
-    }
+    if (dx === 0 && dy === 0) return;
+    cameraYaw = wrapAngle(cameraYaw - dx * (Math.PI * 2 / Math.max(1, canvas.clientWidth)));
+    cameraPitch = clamp(cameraPitch - dy * ((Math.PI * 2 / 3) / Math.max(1, canvas.clientHeight)), -Math.PI / 3, Math.PI / 3);
     lastPointerX = event.clientX;
     lastPointerY = event.clientY;
+    hideHints();
+    updateVisited();
+    if (event.cancelable) event.preventDefault();
+    startLoop();
   }
 
-  function releasePointer(event) {
+  function releaseLook(event) {
     if (pointerId !== null && (!event || event.pointerId === pointerId)) {
       pointerId = null;
-      lookDragging = false;
-      gestureMode = null;
-      targetYaw = 0;
-      targetPitch = 0;
       startLoop();
     }
+  }
+
+  function onWalkDown(event) {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (endpointReached) return;
+    if (event.cancelable) event.preventDefault();
+    walkPointerId = event.pointerId;
+    walkHeld = true;
+    walkButton.classList.add('is-walking');
+    hideHints();
+    try { walkButton.setPointerCapture(event.pointerId); } catch (_error) {}
+    startLoop();
+  }
+
+  function stopWalk(event) {
+    if (event && walkPointerId !== null && event.pointerId !== walkPointerId) return;
+    walkPointerId = null;
+    walkHeld = false;
+    walkButton.classList.remove('is-walking');
+    startLoop();
+  }
+
+  function onWalkKeyDown(event) {
+    if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) {
+      event.preventDefault();
+      onWalkDown({ pointerType: 'keyboard', button: 0, pointerId: -1, cancelable: false });
+    }
+  }
+
+  function onWalkKeyUp(event) {
+    if (event.key === ' ' || event.key === 'Enter') stopWalk({ pointerId: -1 });
   }
 
   function onVisibility(entries) {
     const entry = entries[0];
     inView = Boolean(entry && entry.isIntersecting);
     if (inView) {
-      updateFromScroll();
+      updateVisited();
       startLoop();
     } else {
+      stopWalk();
       stopLoop();
     }
   }
@@ -485,49 +529,30 @@ export async function mountGallery3D({ experience, gallery, canvas, counter }) {
   function animate(now) {
     animationId = 0;
     if (!inView || document.visibilityState === 'hidden') return;
-    if (now - lastRenderTime < 33) {
+    if (walkHeld && now - lastRenderTime < 33) {
       animationId = requestAnimationFrame(animate);
       return;
     }
     const dt = lastFrameTime ? Math.min(0.06, (now - lastFrameTime) / 1000) : 1 / 30;
     lastFrameTime = now;
     lastRenderTime = now;
-    const ease = 1 - Math.exp(-6.5 * dt);
-    camera.position.lerp(targetPosition, ease);
-    currentLook.lerp(targetLook, ease);
-    if (!lookDragging) {
-      targetYaw = MathUtils.damp(targetYaw, 0, 6.5, dt);
-      targetPitch = MathUtils.damp(targetPitch, 0, 6.5, dt);
-    }
-    currentYaw = MathUtils.damp(currentYaw, targetYaw, 9, dt);
-    currentPitch = MathUtils.damp(currentPitch, targetPitch, 9, dt);
-    direction.copy(currentLook).sub(camera.position).normalize();
-    direction.applyAxisAngle(UP, currentYaw);
-    right.crossVectors(direction, UP).normalize();
-    direction.applyAxisAngle(right, currentPitch);
-    finalLook.copy(camera.position).addScaledVector(direction, 9);
-    camera.lookAt(finalLook);
+    advanceWalk(dt);
+    applyCameraLook();
     updateMotes(now / 1000);
     renderer.render(scene, camera);
-
-    const settled = camera.position.distanceToSquared(targetPosition) < 0.0004
-      && currentLook.distanceToSquared(targetLook) < 0.0004
-      && Math.abs(currentYaw - targetYaw) < 0.002
-      && Math.abs(currentPitch - targetPitch) < 0.002;
-    if (settled) {
+    if (walkHeld && !endpointReached) {
+      if (dt > 0.042) slowFrames += 1;
+      else slowFrames = Math.max(0, slowFrames - 1);
+      if (slowFrames >= 12 && pixelRatio > 0.8) {
+        pixelRatio = Math.max(0.8, pixelRatio * 0.84);
+        renderer.setPixelRatio(pixelRatio);
+        resize();
+        slowFrames = 0;
+      }
+      animationId = requestAnimationFrame(animate);
+    } else {
       lastFrameTime = 0;
-      return;
     }
-
-    if (dt > 0.042) slowFrames += 1;
-    else slowFrames = Math.max(0, slowFrames - 1);
-    if (slowFrames >= 12 && pixelRatio > 0.8) {
-      pixelRatio = Math.max(0.8, pixelRatio * 0.84);
-      renderer.setPixelRatio(pixelRatio);
-      resize();
-      slowFrames = 0;
-    }
-    animationId = requestAnimationFrame(animate);
   }
 
   function startLoop() {
@@ -553,14 +578,20 @@ export async function mountGallery3D({ experience, gallery, canvas, counter }) {
 
   function dispose() {
     stopLoop();
-    window.removeEventListener('scroll', onScroll);
+    walkHeld = false;
     window.removeEventListener('resize', resize);
     document.removeEventListener('visibilitychange', onVisibilityChange);
     canvas.removeEventListener('pointerdown', onPointerDown);
     canvas.removeEventListener('pointermove', onPointerMove);
-    canvas.removeEventListener('pointerup', releasePointer);
-    canvas.removeEventListener('pointercancel', releasePointer);
-    canvas.removeEventListener('lostpointercapture', releasePointer);
+    canvas.removeEventListener('pointerup', releaseLook);
+    canvas.removeEventListener('pointercancel', releaseLook);
+    canvas.removeEventListener('lostpointercapture', releaseLook);
+    walkButton.removeEventListener('pointerdown', onWalkDown);
+    walkButton.removeEventListener('pointerup', stopWalk);
+    walkButton.removeEventListener('pointercancel', stopWalk);
+    walkButton.removeEventListener('lostpointercapture', stopWalk);
+    walkButton.removeEventListener('keydown', onWalkKeyDown);
+    walkButton.removeEventListener('keyup', onWalkKeyUp);
     canvas.removeEventListener('webglcontextlost', onContextLost);
     resizeObserver.disconnect();
     intersectionObserver.disconnect();
@@ -579,20 +610,30 @@ export async function mountGallery3D({ experience, gallery, canvas, counter }) {
     camera.updateProjectionMatrix();
   }
 
-  canvas.style.touchAction = 'pan-y';
-  canvas.addEventListener('pointerdown', onPointerDown, { passive: true });
+  canvas.style.touchAction = 'none';
+  canvas.addEventListener('pointerdown', onPointerDown, { passive: false });
   canvas.addEventListener('pointermove', onPointerMove, { passive: false });
-  canvas.addEventListener('pointerup', releasePointer, { passive: true });
-  canvas.addEventListener('pointercancel', releasePointer, { passive: true });
-  canvas.addEventListener('lostpointercapture', releasePointer, { passive: true });
+  canvas.addEventListener('pointerup', releaseLook, { passive: true });
+  canvas.addEventListener('pointercancel', releaseLook, { passive: true });
+  canvas.addEventListener('lostpointercapture', releaseLook, { passive: true });
+  walkButton.addEventListener('pointerdown', onWalkDown, { passive: false });
+  walkButton.addEventListener('pointerup', stopWalk, { passive: true });
+  walkButton.addEventListener('pointercancel', stopWalk, { passive: true });
+  walkButton.addEventListener('lostpointercapture', stopWalk, { passive: true });
+  walkButton.addEventListener('keydown', onWalkKeyDown);
+  walkButton.addEventListener('keyup', onWalkKeyUp);
   canvas.addEventListener('webglcontextlost', onContextLost, false);
-  window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', onVisibilityChange);
   resizeObserver.observe(experience);
-  intersectionObserver.observe(gallery);
+  intersectionObserver.observe(experience);
 
+  let hintSeen = false;
+  try { hintSeen = localStorage.getItem('mana-free-roam-used') === '1'; } catch (_error) {}
+  hints.hidden = hintSeen;
+  counter.hidden = false;
   experience.classList.add('walk-experience--3d');
-  updateFromScroll();
+  applyCameraLook();
+  updateVisited();
   return dispose;
 }
