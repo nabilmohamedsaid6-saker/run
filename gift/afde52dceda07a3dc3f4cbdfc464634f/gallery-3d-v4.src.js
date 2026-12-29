@@ -41,7 +41,7 @@ export async function mountGallery3D({ experience, gallery, canvas, counter }) {
     const sourceWidth = Number(image.getAttribute('width')) || 1200;
     const sourceHeight = Number(image.getAttribute('height')) || 900;
     const aspect = sourceWidth / sourceHeight;
-    let photoWidth = 2.45;
+    let photoWidth = 1.72;
     let photoHeight = photoWidth / aspect;
     if (photoHeight > 2.12) {
       photoHeight = 2.12;
@@ -259,7 +259,7 @@ export async function mountGallery3D({ experience, gallery, canvas, counter }) {
     postObject.updateMatrix();
     matFrames.setMatrixAt(index, postObject.matrix);
 
-    const photoMaterial = new MeshBasicMaterial({ color: 0xead6bd });
+    const photoMaterial = new MeshBasicMaterial({ color: 0xffffff, side: 2 });
     const photo = new Mesh(new PlaneGeometry(record.photoWidth, record.photoHeight), photoMaterial);
     photo.position.set(centerX - record.side * 0.148, 2.68, record.z);
     photo.rotation.y = yaw;
@@ -304,8 +304,8 @@ export async function mountGallery3D({ experience, gallery, canvas, counter }) {
   const frameStops = records.map(record => {
     const side = record.side;
     return {
-      position: new Vector3(side * 0.42, 1.62, record.z + 3.35),
-      look: new Vector3(side * 3.16, 2.72, record.z)
+      position: new Vector3(side * (roomWidth / 2 - 2.15), 1.62, record.z + 1.35),
+      look: new Vector3(side * (roomWidth / 2 - 0.28), 2.65, record.z)
     };
   });
   const portalStop = {
